@@ -1,0 +1,421 @@
+/* En dag i Marcus liv: what the game adds on top of ./engine/base.css. */
+
+/* Subtitles stay readable above the minigame panels */
+#sub {
+	z-index: 6;
+}
+
+/* Over a minigame panel the subtitle gets its own backing, since on phones the panel fills the screen */
+#stage.overlayOn #sub {
+	bottom: 2%;
+	width: auto;
+	max-width: min(92vw, 720px);
+	padding: 6px 14px;
+	border-radius: 10px;
+	background: rgba(10, 12, 16, 0.85);
+}
+
+/* Above the gym panel while lifting */
+#stage:has(#reps:not([hidden])) #sub {
+	bottom: 250px;
+}
+
+#act {
+	z-index: 3;
+}
+
+/* Money, GTA style: total top right, gains float up below it */
+#cash {
+	top: calc(max(14px, env(safe-area-inset-top)) + 52px);
+	right: 16px;
+	font: 800 clamp(24px, 4vmin, 36px) var(--sans);
+	color: #6fd36a;
+	-webkit-text-stroke: 1.5px #0b1a0a;
+	letter-spacing: 0.02em;
+	font-variant-numeric: tabular-nums;
+}
+
+#cashPops {
+	top: calc(max(14px, env(safe-area-inset-top)) + 96px);
+	right: 16px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+}
+
+.cashPop {
+	font: 800 clamp(20px, 3.4vmin, 30px) var(--sans);
+	color: #6fd36a;
+	-webkit-text-stroke: 1.2px #0b1a0a;
+	animation: cashUp 1.6s ease-out forwards;
+}
+
+.cashPop.minus {
+	color: #ff5a4a;
+	-webkit-text-stroke-color: #2a0a08;
+}
+
+@keyframes cashUp {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	15% {
+		opacity: 1;
+		transform: none;
+	}
+	to {
+		opacity: 0;
+		transform: translateY(-26px);
+	}
+}
+
+/* Health bar and the red flash for a bad rep */
+#health {
+	right: 16px;
+	bottom: max(18px, env(safe-area-inset-bottom));
+	width: min(40vw, 220px);
+	height: 14px;
+	background: rgba(3, 7, 23, 0.75);
+	border: 2px solid #0b0b0b;
+}
+
+#health i {
+	display: block;
+	height: 100%;
+	width: 100%;
+	background: #5fbf4a;
+	transition: width 0.3s;
+}
+
+#health.low i {
+	background: #d0281f;
+}
+
+#hurt {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	opacity: 0;
+	background: radial-gradient(ellipse at center, rgba(208, 40, 31, 0) 45%, rgba(208, 40, 31, 0.65) 100%);
+}
+
+#hurt.on {
+	animation: hurt 0.6s ease-out;
+}
+
+@keyframes hurt {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+	}
+}
+
+/* "Strength increased" box */
+#stat {
+	top: 30%;
+	right: 16px;
+	width: min(60vw, 260px);
+	background: rgba(3, 7, 23, 0.82);
+	border-radius: 8px;
+	padding: 10px 14px 14px;
+	text-shadow: none;
+}
+
+#stat small {
+	display: block;
+	font: 700 12px var(--sans);
+	letter-spacing: 0.14em;
+	color: var(--yellow);
+	margin-bottom: 8px;
+}
+
+#stat span {
+	display: block;
+	height: 12px;
+	background: rgba(255, 255, 255, 0.15);
+}
+
+#stat i {
+	display: block;
+	height: 100%;
+	width: 0;
+	background: #5fbf4a;
+	transition: width 1.4s ease-out;
+}
+
+/* White flash for the fast travel from the classroom */
+#flash {
+	position: absolute;
+	inset: 0;
+	background: #fff;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.35s;
+}
+
+#flash.on {
+	opacity: 1;
+}
+
+/* Gym sets */
+#reps {
+	position: absolute;
+	left: 50%;
+	bottom: max(56px, calc(env(safe-area-inset-bottom) + 40px));
+	transform: translateX(-50%);
+	width: min(92vw, 520px);
+	background: rgba(3, 7, 23, 0.82);
+	border-radius: 12px;
+	padding: 14px 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	z-index: 4;
+}
+
+.repsTop {
+	display: flex;
+	justify-content: space-between;
+	font-size: 14px;
+	letter-spacing: 0.08em;
+}
+
+.repsTop b {
+	color: var(--yellow);
+}
+
+#repsDots {
+	display: flex;
+	gap: 6px;
+}
+
+#repsDots i {
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+#repsDots i.done {
+	background: var(--yellow);
+	border-color: var(--yellow);
+}
+
+.repsBar {
+	position: relative;
+	height: 26px;
+	background: rgba(255, 255, 255, 0.12);
+	border-radius: 6px;
+	overflow: hidden;
+}
+
+#repsZone {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	background: #5fbf4a;
+}
+
+#repsNeedle {
+	position: absolute;
+	top: -2px;
+	bottom: -2px;
+	width: 4px;
+	margin-left: -2px;
+	background: #fff;
+	box-shadow: 0 0 6px #fff;
+}
+
+#repsLift {
+	align-self: center;
+	min-width: 160px;
+}
+
+.repsHint {
+	text-align: center;
+	opacity: 0.8;
+}
+
+/* Minigame panels */
+.panelScreen {
+	background: rgba(3, 7, 23, 0.45);
+	z-index: 5;
+}
+
+/* The minigame canvases are busy; an opaque card keeps the result readable. */
+.panelScreen .rCard {
+	background: #f5f6f0;
+}
+
+.monitor {
+	background: #15171a;
+	color: #e9e2cf;
+}
+
+.monitor .rTop,
+.monitor .rFoot {
+	color: #b9b4a8;
+}
+
+.monitor .rStage {
+	background: #24422e;
+}
+
+.monitor .rCard {
+	background: rgba(21, 23, 26, 0.94);
+	color: #fff;
+}
+
+.monitor .rCard h3 {
+	color: var(--yellow);
+}
+
+.monitor .rCard p {
+	color: #c9c4b8;
+}
+
+#mobaCanvas,
+#boardCanvas {
+	width: 100%;
+	height: 100%;
+	display: block;
+	touch-action: none;
+	cursor: pointer;
+}
+
+.cardStats {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	width: min(100%, 300px);
+	font-size: 15px;
+}
+
+.cardStats li {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 5px 0;
+	border-top: 1px solid var(--hair);
+}
+
+.monitor .cardStats li {
+	border-top-color: rgba(255, 255, 255, 0.15);
+}
+
+.boardActions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+}
+
+.boardActions .secondary {
+	background: transparent;
+	color: var(--shadow);
+	box-shadow: inset 0 0 0 1.5px var(--shadow);
+}
+
+.primary:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+
+/* Homework sheet */
+.paper {
+	width: min(92vw, 520px);
+	background: #fbfaf4;
+	background-image: repeating-linear-gradient(to bottom, transparent 0 27px, rgba(47, 79, 107, 0.18) 27px 28px);
+	color: #1d2433;
+	border-radius: 6px;
+	padding: 20px 22px;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+	text-align: left;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.paperTop {
+	display: flex;
+	justify-content: space-between;
+	font-size: 13px;
+	color: #4b4b51;
+}
+
+.paperTop b {
+	font-size: 18px;
+	color: #1d2433;
+}
+
+#checkText {
+	margin: 0;
+	font:
+		19px/1.45 "Comic Sans MS",
+		"Chalkboard SE",
+		"Segoe Print",
+		cursive;
+	min-height: 5.8em;
+}
+
+#checkVerdict {
+	border-radius: 8px;
+	padding: 10px 12px;
+	font-weight: 600;
+	font-size: 15px;
+}
+
+#checkVerdict.right {
+	background: #dff3d8;
+	color: #1e4d17;
+}
+
+#checkVerdict.wrong {
+	background: #f8dcd8;
+	color: #6b1810;
+}
+
+.paper .actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.paper .primary {
+	flex: 1;
+	padding: 0 16px;
+}
+
+#checkNext {
+	align-self: flex-end;
+}
+
+/* End screen */
+#fin {
+	background: linear-gradient(rgba(3, 7, 23, 0.6), rgba(3, 7, 23, 0.9));
+	z-index: 7;
+}
+
+#fin h1 {
+	color: #fff;
+	font-family: var(--serif);
+	font-size: clamp(40px, 9vmin, 96px);
+	line-height: 0.95;
+	letter-spacing: -0.03em;
+	margin: 0;
+}
+
+#fin .cardStats li {
+	border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+#title {
+	z-index: 7;
+}
+
+#mute {
+	z-index: 8;
+}

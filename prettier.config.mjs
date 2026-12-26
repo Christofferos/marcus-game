@@ -1,0 +1,11 @@
+export default {
+	arrowParens: "always",
+	bracketSpacing: true,
+	endOfLine: "lf",
+	printWidth: 120,
+	quoteProps: "consistent",
+	semi: true,
+	singleQuote: false,
+	trailingComma: "all",
+	useTabs: true,
+};

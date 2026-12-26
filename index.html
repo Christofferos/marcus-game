@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="sv">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+		<title>En dag i Marcus liv</title>
+		<meta name="robots" content="noindex" />
+		<meta name="description" content="Bara en match till. Sen ska han sova. Typ." />
+		<link rel="icon" href="data:," />
+		<link rel="stylesheet" href="/src/engine/base.css" />
+		<link rel="stylesheet" href="/src/marcus.css" />
+	</head>
+	<body>
+		<div id="stage">
+			<canvas id="c"></canvas>
+			<div id="tube"></div>
+			<div id="hurt"></div>
+			<div id="objective" class="hud" hidden><small>UPPDRAG</small><span></span></div>
+			<div id="clock" class="hud" hidden role="timer" aria-label="Klockan">
+				<small>KL.</small><b id="clockT">00:41</b>
+			</div>
+			<div id="cash" class="hud" hidden>0 kr</div>
+			<div id="cashPops" class="hud"></div>
+			<div id="health" class="hud" hidden><i></i></div>
+			<div id="stat" class="hud" hidden>
+				<small>STYRKA</small><span><i></i></span>
+			</div>
+			<div id="lvl" class="hud"><i></i><b></b></div>
+			<div id="banner" class="hud">Imorgon: samma sak.</div>
+			<div id="sub" class="hud" hidden></div>
+			<div id="notes" aria-live="polite"></div>
+			<button id="act" class="primary" hidden></button>
+			<div id="stick"><i></i></div>
+
+			<div id="reps" hidden>
+				<div class="repsTop"><b id="repsName"></b><span id="repsCount"></span></div>
+				<div id="repsDots"></div>
+				<div class="repsBar"><i id="repsZone"></i><b id="repsNeedle"></b></div>
+				<button class="primary" id="repsLift">Lyft</button>
+				<small class="repsHint"
+					><span class="rKey">Tryck mellanslag när nålen är i det gröna.</span
+					><span class="rTap">Tryck på Lyft när nålen är i det gröna.</span></small
+				>
+			</div>
+
+			<div id="fade"></div>
+			<div id="flash"></div>
+
+			<div id="moba" class="screen panelScreen" hidden>
+				<div class="rPanel monitor">
+					<div class="rTop"><span>RANKAD MATCH · MITTLINJEN</span><span id="mobaClock">KL. 00:41</span></div>
+					<div class="rStage">
+						<canvas
+							id="mobaCanvas"
+							width="960"
+							height="540"
+							role="img"
+							aria-label="Minispel: flytta Marcus längs linjen och fäll tornen och fiendens nexus"
+						></canvas>
+						<div id="mobaCard" class="rCard">
+							<h3></h3>
+							<p></p>
+							<ul class="cardStats" hidden></ul>
+							<button class="primary"></button>
+						</div>
+					</div>
+					<div class="rFoot">
+						<span id="mobaStats"></span
+						><span class="rHint"
+							><span class="rKey">Klicka dit du vill gå, eller WASD</span
+							><span class="rTap">Tryck dit du vill gå</span></span
+						>
+					</div>
+				</div>
+			</div>
+
+			<div id="check" class="screen panelScreen" hidden>
+				<div class="paper">
+					<div class="paperTop"><b id="checkName"></b><span id="checkCount"></span></div>
+					<p id="checkText"></p>
+					<div id="checkVerdict" hidden></div>
+					<div class="actions" id="checkChoices">
+						<button class="primary" id="checkHuman">Eleven skrev (1)</button>
+						<button class="primary" id="checkAi">AI skrev (2)</button>
+					</div>
+					<button class="primary" id="checkNext" hidden>Nästa läxa</button>
+				</div>
+			</div>
+
+			<div id="board" class="screen panelScreen" hidden>
+				<div class="rPanel">
+					<div class="rTop"><span>SPELKVÄLL HOS KRISTOPHER</span><span id="boardRound">Runda 1 av 3</span></div>
+					<div class="rStage">
+						<canvas
+							id="boardCanvas"
+							width="960"
+							height="540"
+							role="img"
+							aria-label="Minispel: smyg djupare för mer guld eller gå ut innan draken vaknar"
+						></canvas>
+						<div id="boardCard" class="rCard">
+							<h3></h3>
+							<p></p>
+							<ul class="cardStats" hidden></ul>
+							<button class="primary"></button>
+						</div>
+					</div>
+					<div class="actions boardActions">
+						<button class="primary" id="boardGo">Smyg vidare (1)</button>
+						<button class="primary secondary" id="boardOut">Gå ut med guldet (2)</button>
+					</div>
+				</div>
+			</div>
+
+			<div id="fin" class="screen" hidden>
+				<div class="kicker">SLUT. FÖR IDAG.</div>
+				<h1>En dag i Marcus liv</h1>
+				<ul id="finStats" class="cardStats"></ul>
+				<button class="primary" id="again">Spela igen</button>
+			</div>
+
+			<div id="title" class="screen">
+				<div class="kicker">ETT SPEL I SEX KAPITEL</div>
+				<h1>En dag i Marcus liv</h1>
+				<p class="lead">Bara en match till. Sen ska han sova. Typ.</p>
+				<button class="primary" id="start">Starta</button>
+				<p class="hint">
+					WASD eller piltangenter. Shift för att springa. E för att prata. På mobil: dra med tummen, dra långt för att
+					springa.
+				</p>
+			</div>
+			<button id="mute" aria-label="Ljud av eller på">LJUD</button>
+		</div>
+		<script type="module" src="/src/marcus.js"></script>
+	</body>
+</html>

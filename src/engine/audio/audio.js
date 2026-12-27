@@ -503,6 +503,9 @@ export function createAudio({ getEl, wait, getSpeakerActors, voiceProfiles = {},
 		pendingDialogueCount = 0;
 		stopVoice();
 		dialogueToken++;
+		if (lastSpeakerActor) lastSpeakerActor.talking = false;
+		lastSpeakerActor = null;
+		getEl("sub").hidden = true;
 	}
 
 	getEl("mute").onclick = () => {

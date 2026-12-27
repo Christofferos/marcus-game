@@ -249,6 +249,24 @@ export function createPerson(scene, options) {
 	for (const sideX of [-1, 1]) {
 		createSphere(head, 0.03, skinMat, sideX * 0.106, -0.005, 0, 0.4, 1, 0.7);
 	}
+	const speakerOrb = (person.speakerOrb = new THREE.Mesh(
+		new THREE.SphereGeometry(0.055, 18, 14),
+		new THREE.MeshBasicMaterial({ color: 0xffd633 }),
+	));
+	speakerOrb.position.y = 0.3;
+	speakerOrb.visible = false;
+	head.add(speakerOrb);
+
+	const reactionFace = (person.reactionFace = new THREE.Group());
+	reactionFace.visible = false;
+	head.add(reactionFace);
+	const eyeWhite = lambertMaterial(0xfffdf8);
+	const pupil = lambertMaterial(0x111111);
+	for (const side of [-1, 1]) {
+		createSphere(reactionFace, 0.024, eyeWhite, side * 0.038, 0.035, 0.113, 1.05, 1.25, 0.42);
+		createSphere(reactionFace, 0.009, pupil, side * 0.038, 0.035, 0.125, 1, 1.15, 0.42);
+	}
+	createSphere(reactionFace, 0.04, lambertMaterial(0x53151d), 0, -0.073, 0.12, 0.85, 0.62, 0.16);
 
 	// Hat or hair
 	if (options.hat) {
@@ -866,6 +884,19 @@ export function updatePersonPose(person, dt, time, { currentArea, player }) {
 	person.head.rotation.x = approach(person.head.rotation.x, headPitch, 5);
 	person.head.rotation.z = approach(person.head.rotation.z, headTilt, 5);
 	person.hips.scale.y = 1 + breath * 0.006;
+
+	if (person.speakerOrb) {
+		const showSpeakerOrb =
+			person.talking &&
+			!person.hidden &&
+			(person === player || (person.area && person.area === currentArea));
+		person.speakerOrb.visible = Boolean(showSpeakerOrb);
+		if (showSpeakerOrb) {
+			person.speakerOrb.position.y = 0.3 + Math.sin(time * 4.5) * 0.025;
+			const pulse = 1 + Math.sin(time * 4.5) * 0.08;
+			person.speakerOrb.scale.setScalar(pulse);
+		}
+	}
 
 	person.group.position.set(person.pos.x, person.y || 0, person.pos.z);
 	person.group.rotation.y = person.rot;

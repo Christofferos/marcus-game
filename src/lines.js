@@ -243,6 +243,7 @@ export const CHAPTERS = [
 
 			luckMikael: line(MIKAEL, "DET ÄR BARA TUR!", "skriker, frustrerad"),
 			luckKriss: line(KRISS, "Det heter skicklighet, Mikael.", "nöjd"),
+			robotWin: line(ANNOUNCER, "Marcus vinner!", "robotröst över spelhögtalarna"),
 			winMarcus: line(MARCUS, "Sannolikhetslära, mina herrar.", "överlägsen"),
 			loseMarcus: line(ERIK, "Draken tackar för maten."),
 

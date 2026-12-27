@@ -12,10 +12,12 @@ const POSES = {
 		})),
 		headX: 0.05,
 	}),
-	handsOnHead: () => ({
+	handsOnHead: (t, time) => ({
 		// Upper arm twisted (shY) out to the side and raised, forearm folded back so the hands land on the temples.
 		arms: [-1, 1].map((side) => ({ shX: 0, shY: side * (Math.PI / 2), shZ: side * 2.5, elX: -1.87 })),
 		headX: -0.15,
+		headY: Math.sin(time * 10.5) * 0.48,
+		reactionFace: true,
 	}),
 	raiseHand: () => ({ arms: [null, { shX: -2.95, shZ: -0.1, elX: -0.25 }] }),
 	think: () => ({ arms: [null, { shX: -1.25, shZ: -0.25, elX: -2.25 }], headX: 0.12 }),
@@ -56,6 +58,9 @@ export function applyPose(person, dt, time) {
 	const pose = person.pose && POSES[person.pose] ? POSES[person.pose](person.poseT || 0, time) : null;
 	const blendTarget = pose ? 1 : 0;
 	person.poseBlend = lerp(person.poseBlend || 0, blendTarget, Math.min(1, dt * 9));
+	if (person.reactionFace) {
+		person.reactionFace.visible = Boolean(pose?.reactionFace);
+	}
 
 	const group = person.group;
 	const lying = pose && pose.lie ? 1 : 0;
@@ -102,5 +107,8 @@ export function applyPose(person, dt, time) {
 	}
 	if (pose.headX !== undefined) {
 		person.head.rotation.x = lerp(person.head.rotation.x, pose.headX, blend);
+	}
+	if (pose.headY !== undefined) {
+		person.head.rotation.y = lerp(person.head.rotation.y, pose.headY, blend);
 	}
 }

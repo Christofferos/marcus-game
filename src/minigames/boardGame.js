@@ -171,7 +171,8 @@ export function createBoardGame({ getEl, initAudio, playTone, playNoise, onEvent
 			moveRivals();
 			if (Math.random() < attackChance()) dragonAttack();
 		}
-		onEvent("luck");
+		const [[winner]] = state.players.map((player) => [player.name, player.gold]).sort((a, b) => b[1] - a[1]);
+		onEvent("luck", { won: winner === "Marcus" });
 		setTimeout(showResults, 2600);
 	}
 

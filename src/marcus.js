@@ -94,6 +94,7 @@ const TALK_AGAIN_SECONDS = 5;
 	const liftPropsOf = new Map([marcus, pappa, mamma, kriss].map((person) => [person, createLiftProps(person)]));
 	const liftProps = liftPropsOf.get(marcus);
 	const everyoneElse = allPeople.filter((person) => person !== marcus);
+	const strangerPeople = new Set([...Object.values(strangers), ...walkers]);
 
 	/* =========================================================================
 	 * Timers, audio, HUD & minigames
@@ -124,18 +125,34 @@ const TALK_AGAIN_SECONDS = 5;
 		hasActiveSpeech,
 		getPendingDialogueCount,
 	} = audio;
-	const { fadeScreen, setObjective, showLevelCard, showNotification, setClockVisible, setClockMinutes } = createHud({
+	const { fadeScreen, setObjective, showLevelCard, showNotification: displayNotification, setClockVisible, setClockMinutes } =
+		createHud({
 		getEl,
 		wait,
 		playTone,
 	});
+	const notificationLog = [];
+	const showNotification = (text) => {
+		notificationLog.push(text);
+		displayNotification(text);
+	};
 
 	// Speak a line from lines.js. The speaker in the current room talks, if there are two with the same name.
-	const say = (line) => queueDialogue(line.who, line.text, cast.speakerInArea(line.who, currentArea));
+	let inChapterSix = false;
+	const chapterSixUsedLines = new Set();
+	const say = (line) => {
+		if (!line) return Promise.resolve();
+		if (inChapterSix) {
+			if (chapterSixUsedLines.has(line.text)) return Promise.resolve();
+			chapterSixUsedLines.add(line.text);
+		}
+		return queueDialogue(line.who, line.text, cast.speakerInArea(line.who, currentArea));
+	};
 	// Say a line unless something is already being said (for reactions that may pile up).
 	const quip = (line) => {
-		if (!getPendingDialogueCount() && !hasActiveSpeech()) say(line);
+		if (line && !getPendingDialogueCount() && !hasActiveSpeech()) say(line);
 	};
+	const pickChapterSixLine = (lines) => pick(lines.filter((line) => !chapterSixUsedLines.has(line.text)));
 
 	const moba = createMobaMinigame({
 		getEl,
@@ -206,14 +223,15 @@ const TALK_AGAIN_SECONDS = 5;
 		initAudio,
 		playTone,
 		playNoise,
-		onEvent(event) {
+		onEvent(event, detail) {
 			const barks = B.boardgame;
-			if (event === "deeper") quip(pick(barks.deeper));
-			if (event === "noise") quip(pick(barks.noise));
-			if (event === "dragon" || event === "ko") say(pick(barks.dragon));
-			if (event === "bank") quip(pick(barks.bank));
+			if (event === "deeper") quip(pickChapterSixLine(barks.deeper));
+			if (event === "noise") quip(pickChapterSixLine(barks.noise));
+			if (event === "dragon" || event === "ko") say(pickChapterSixLine(barks.dragon));
+			if (event === "bank") quip(pickChapterSixLine(barks.bank));
 			// Kriss's luck, every single time, right before the scores are counted
 			if (event === "luck") {
+				if (detail?.won) say(L.boardgame.robotWin);
 				say(L.boardgame.luckMikael);
 				say(L.boardgame.luckKriss);
 			}
@@ -493,6 +511,7 @@ const TALK_AGAIN_SECONDS = 5;
 		stopMarcus();
 		faceTarget(marcus, item.person);
 		if (!item.person.sit) faceTarget(item.person, marcus);
+		if (strangerPeople.has(item.person)) flags.strangerInteractions = (flags.strangerInteractions || 0) + 1;
 		item.person.startle = 0;
 		await item.run();
 		isBusy = false;
@@ -995,6 +1014,8 @@ const TALK_AGAIN_SECONDS = 5;
 			showNotification(`Set ${index + 1} av 3 klart. ${exercise.short} +5 %.`);
 			await showStat("STYRKA", strength, strength + 15);
 			strength += 15;
+			flags.gymSets = index + 1;
+			flags.gymStrength = strength;
 		}
 		getEl("health").hidden = true;
 
@@ -1054,6 +1075,8 @@ const TALK_AGAIN_SECONDS = 5;
 	}
 
 	async function chapterBoardGame() {
+		inChapterSix = true;
+		chapterSixUsedLines.clear();
 		const evening = L.boardgame;
 		dressPerson(kriss, OUTFITS.krissEvening);
 		await enterRoom(apartmentArea, APARTMENT.enter[0], APARTMENT.enter[1], Math.PI);
@@ -1092,6 +1115,7 @@ const TALK_AGAIN_SECONDS = 5;
 		getEl("stage").classList.remove("overlayOn");
 		gameState = "play";
 		flags.boardWon = result.won;
+		flags.boardGold = result.total;
 		await say(result.won ? evening.winMarcus : evening.loseMarcus);
 
 		await say(evening.end1);
@@ -1125,14 +1149,29 @@ const TALK_AGAIN_SECONDS = 5;
 		gameState = "end";
 		setClockVisible(false);
 		getEl("cash").hidden = true;
+		const homeworkPoints = (flags.homework || 0) * 5;
+		const strangerPoints = (flags.strangerInteractions || 0) * 5;
+		const gymPoints = Math.max(0, (flags.gymStrength || 0) - 20 - flags.gymFails * 5);
+		const title =
+			(flags.strangerInteractions || 0) >= 3
+				? "Gillar att interagera med främlingar"
+				: flags.gymFails >= 3
+					? "Finns utvecklingspotential på gymmet"
+					: (flags.homework || 0) <= 3
+						? "AI:n tar över aaaah!"
+						: flags.gymFails === 0
+							? "Gym bro deluxe"
+							: "Skarp men trött";
 		const stats = [
 			["Dödsfall i matchen", String(flags.mobaDeaths ?? 0)],
-			["Läxor rätt bedömda", `${flags.homework ?? 0} av 8`],
+			["AI-rättning", `${flags.homework ?? 0}/8 rätt · ${homeworkPoints} poäng`],
+			["Främlingsinteraktioner", `${flags.strangerInteractions || 0} · ${strangerPoints} poäng`],
+			["Gym", `${flags.gymSets || 0}/3 set · ${gymPoints} poäng · ${flags.gymFails || 0} missar`],
 			["Pant", `${flags.pant ?? 0} kr`],
-			["Misslyckade reps", String(flags.gymFails)],
-			["Spelkvällen", flags.boardWon ? "Vann" : "Draken vann"],
+			["Spelkvällen", `${flags.boardWon ? "Vann" : "Förlorade"} · ${flags.boardGold || 0} guld`],
 			["Sömn", "5 h 41 min"],
 		];
+		getEl("finTitle").textContent = title;
 		const list = getEl("finStats");
 		list.innerHTML = "";
 		for (const [label, value] of stats) {
@@ -1143,6 +1182,13 @@ const TALK_AGAIN_SECONDS = 5;
 			right.textContent = value;
 			li.append(left, right);
 			list.append(li);
+		}
+		const notifications = getEl("finNotifications");
+		notifications.innerHTML = "";
+		for (const text of notificationLog) {
+			const item = document.createElement("li");
+			item.textContent = text;
+			notifications.append(item);
 		}
 		getEl("fin").hidden = false;
 		getEl("fade").style.opacity = 0;
@@ -1170,6 +1216,9 @@ const TALK_AGAIN_SECONDS = 5;
 		goal = null;
 		cash = 0;
 		trainSpeed = 0;
+		inChapterSix = false;
+		chapterSixUsedLines.clear();
+		notificationLog.length = 0;
 		setEngineSound(false);
 		for (const key in flags) delete flags[key];
 		flags.gymFails = 0;
@@ -1208,10 +1257,8 @@ const TALK_AGAIN_SECONDS = 5;
 		showEnd();
 	}
 
-	// In development, ?kapitel=4 starts at chapter 4 and marcusDebug.warp() jumps to the current objective.
-	const firstChapter = import.meta.env.DEV
-		? Math.min(6, Math.max(1, Number(new URLSearchParams(location.search).get("kapitel")) || 1))
-		: 1;
+	// ?kapitel=4 starts at chapter 4. In development, marcusDebug.warp() also jumps to the current objective.
+	const firstChapter = Math.min(6, Math.max(1, Number(new URLSearchParams(location.search).get("kapitel")) || 1));
 	if (import.meta.env.DEV) {
 		window.marcusDebug = {
 			warp() {

@@ -12,7 +12,7 @@ npm run dev      # startar spelet på http://localhost:5173
 npm run build    # bygger till dist/, som går att lägga på vilken statisk webbserver som helst
 ```
 
-När spelet körs med `npm run dev` går det att hoppa direkt till ett kapitel med `?kapitel=1` till `?kapitel=6`. I webbläsarens konsol finns då också `marcusDebug`, till exempel `marcusDebug.warp()` som flyttar Marcus till nästa mål.
+Det går att hoppa direkt till ett kapitel med `?kapitel=1` till `?kapitel=6` i adressen, även på den publicerade sidan. När spelet körs med `npm run dev` finns också `marcusDebug` i webbläsarens konsol, till exempel `marcusDebug.warp()` som flyttar Marcus till nästa mål.
 
 ## Var saker finns
 

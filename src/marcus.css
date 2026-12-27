@@ -408,8 +408,72 @@
 	margin: 0;
 }
 
+#fin {
+	justify-content: flex-start;
+	overflow-y: auto;
+	padding-top: max(24px, env(safe-area-inset-top));
+	padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+.finTitle {
+	margin: -8px 0 2px;
+	font-family: var(--serif);
+	font-size: clamp(24px, 5vmin, 44px);
+	font-weight: 700;
+	color: var(--yellow);
+}
+
+.finBreakdown {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(220px, 320px));
+	gap: clamp(18px, 4vw, 44px);
+	width: min(100%, 720px);
+	text-align: left;
+}
+
+.finBreakdown section {
+	min-width: 0;
+}
+
+.finBreakdown h2 {
+	margin: 0 0 10px;
+	font-size: 12px;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--yellow);
+}
+
+.finBreakdown .cardStats {
+	width: 100%;
+}
+
+.finNotifications {
+	max-height: 230px;
+	margin: 0;
+	padding: 0 4px 0 24px;
+	overflow-y: auto;
+	font-size: 14px;
+	line-height: 1.35;
+}
+
+.finNotifications li {
+	padding: 6px 0 6px 4px;
+	border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
 #fin .cardStats li {
 	border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 620px) {
+	.finBreakdown {
+		grid-template-columns: 1fr;
+		max-width: 360px;
+	}
+
+	.finNotifications {
+		max-height: 180px;
+	}
 }
 
 #title {

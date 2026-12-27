@@ -2,7 +2,7 @@
 
 Genererat från `src/lines.js` med `node src/scripts/build-manuscript.mjs`. Ändra repliker där, inte här.
 
-138 repliker, 23 röster. Varje röst finns också som egen fil i `src/manus/`.
+139 repliker, 23 röster. Varje röst finns också som egen fil i `src/manus/`.
 
 Läs varje replik ordagrant: spelet hittar inspelningen på talare + exakt text. Läser du hela listan flera varv används alla tagningarna, och spelet slumpar vilken som hörs.
 Repliker märkta _(slumpas)_ spelas när något händer, till exempel när Marcus krockar med någon.
@@ -15,7 +15,7 @@ Repliker märkta _(slumpas)_ spelas när något händer, till exempel när Marcu
 - Pappa: 5 repliker (`manus/pappa.md`)
 - Mikael: 6 repliker (`manus/mikael.md`)
 - Erik: 5 repliker (`manus/erik.md`)
-- Speakerrösten: 2 repliker (`manus/speakerrosten.md`)
+- Speakerrösten: 3 repliker (`manus/speakerrosten.md`)
 - Elin: 2 repliker (`manus/elin.md`)
 - Omar: 1 replik (`manus/omar.md`)
 - Saga: 1 replik (`manus/saga.md`)
@@ -187,6 +187,10 @@ _Kapitel 1 – Bara en match till (00:41, Marcus rum)_
 
 - [ ] Fiendens nexus är sårbar.
 - [ ] Seger.
+
+_Kapitel 6 – Spelkväll (19:00, hos Kristopher)_
+
+- [ ] Marcus vinner! _(robotröst över spelhögtalarna)_
 
 ## Elin
 
